@@ -10,8 +10,15 @@ public class BallScript : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
 
+        float xDirection = Random.Range(-1.0f, 1.0f);
+
+        if (Mathf.Abs(xDirection) < 0.4f)
+        {
+            xDirection = 0.4f * Mathf.Sign(xDirection == 0 ? 1 : xDirection);
+        }
+
         Vector2 direction = new Vector2(
-            Random.Range(-0.5f, 0.5f),
+            xDirection,
             1.0f
         ).normalized;
 
